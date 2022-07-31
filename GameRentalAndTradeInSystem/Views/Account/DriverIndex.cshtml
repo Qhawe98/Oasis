@@ -1,0 +1,42 @@
+﻿@model IEnumerable<GameRentalAndTradeInSystem.Models.Users.Driver>
+@{
+	ViewBag.Title = "DriverIndex";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2>Drivers</h2>
+<a style="color:black" href="~/Account/Driver">Add new driver</a>
+<div class="profileCard">
+	@foreach (var item in Model)
+	{
+		<div class="card">
+			<div class="wrapper">
+				<a href="#">
+					<img src="data:image/png;base64,@Convert.ToBase64String(item.DriverImage, 0, item.DriverImage.Length)" @*style="width: 180px; height: 130px"*@ />
+				</a>
+				<div class="title">
+					@Html.DisplayFor(ModelItem => item.FirstName) @Html.DisplayFor(ModelItem => item.LastName)
+				</div>
+				<div class="place">
+					@Html.DisplayFor(ModelItem => item.Address)
+				</div>
+			</div>
+			<div class="content">
+				<h3 style="color:white">
+					@Html.DisplayFor(ModelItem => item.role)
+				</h3>
+				<h4 style="color:white">
+					@Html.DisplayFor(ModelItem => item.Gender)
+				</h4>
+				<h2 style="color:green">
+					@Html.DisplayFor(ModelItem => item.DriverStatus)
+				</h2>
+			</div>
+		</div>
+	}
+
+</div>
+
+
+

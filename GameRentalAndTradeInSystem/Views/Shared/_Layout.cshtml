@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>@ViewBag.Title - OASIS GAMING</title>
+	@Styles.Render("~/Content/css")
+	@Scripts.Render("~/bundles/modernizr")
+	<link href="~/fontawesome-free-6.1.2-web/fontawesome-free-6.1.2-web/css/all.min.css" rel="stylesheet" />
+	<link href="~/Content/bootstrap.css" rel="stylesheet" />
+</head>
+<body>
+	<div class="body-wrap">
+		<div class="container">
+			<nav class="navbar navbar-inverse" role="navigation">
+				<div class="container-fluid">
+					<div class="navbar-header">
+						<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+							<span class="sr-only">Toggle navigation</span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+						</button>
+						<a class="navbar-brand" style="font-size:20px; font-weight:bold" href="@Url.Action("Index","Home")"><i class="fa fa-gamepad fa-lg"></i> OASIS GAMING</a>
+					</div>
+
+					<!-- Collect the nav links, forms, and other content for toggling -->
+					<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+
+
+						@if (User.IsInRole("Customer"))
+						{
+							<ul class="nav navbar-nav">
+								<li><a href="@Url.Action("Index","Home")"><i class="fa fa-home"></i>&nbsp; Home</a></li>
+								<li class="dropdown">
+									<a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
+									<ul class="dropdown-menu">
+										<li><a href="#">Action</a></li>
+										<li><a href="#">Another action</a></li>
+										<li><a href="#">Something else here</a></li>
+										<li class="divider"></li>
+										<li><a href="#">Separated link</a></li>
+										<li class="divider"></li>
+										<li><a href="#">One more separated link</a></li>
+									</ul>
+								</li>
+							</ul>
+						}
+
+
+						@if (User.IsInRole("Admin"))
+						{
+							<ul class="nav navbar-nav">
+								<li><a href="Home/Index">Home</a></li>
+								<li class="dropdown">
+									<a href="#" class="dropdown-toggle" data-toggle="dropdown">Staff Members <b class="caret"></b></a>
+									<ul class="dropdown-menu">
+										<li><a href="@Url.Action("AssistantIndex","Account")">Assistants</a></li>
+										<li><a href="@Url.Action("Assistant","Account")">New Assistant</a></li>
+										<li class="divider"></li>
+										<li><a href="@Url.Action("DriverIndex","Account")">Driver</a></li>
+										<li><a href="@Url.Action("Driver","Account")">New Driver</a></li>
+
+									</ul>
+								</li>
+							</ul>
+						}
+
+
+						@if (User.IsInRole("Assistant"))
+						{
+							<ul class="nav navbar-nav">
+								<li><a href="Home/Index">Home</a></li>
+								<li class="dropdown">
+									<a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
+									<ul class="dropdown-menu">
+										<li><a href="#">Action</a></li>
+										<li><a href="#">Another action</a></li>
+										<li><a href="#">Something else here</a></li>
+										<li class="divider"></li>
+										<li><a href="#">Separated link</a></li>
+										<li class="divider"></li>
+										<li><a href="#">One more separated link</a></li>
+									</ul>
+								</li>
+							</ul>
+						}
+
+
+						@if (User.IsInRole("Driver"))
+						{
+							<ul class="nav navbar-nav">
+								<li><a href="Home/Index">Home</a></li>
+								<li class="dropdown">
+									<a href="#" class="dropdown-toggle" data-toggle="dropdown">Dropdown <b class="caret"></b></a>
+									<ul class="dropdown-menu">
+										<li><a href="#">Action</a></li>
+										<li><a href="#">Another action</a></li>
+										<li><a href="#">Something else here</a></li>
+										<li class="divider"></li>
+										<li><a href="#">Separated link</a></li>
+										<li class="divider"></li>
+										<li><a href="#">One more separated link</a></li>
+									</ul>
+								</li>
+							</ul>
+						}
+
+					<ul class="nav navbar-nav navbar-right">
+						@Html.Partial("_LoginPartial")
+						@if (User.IsInRole("Customer"))
+						{
+							<li><a href="@Url.Action("LoyaltyPoints","Account")"><i class="fa fa-coins"></i>&nbsp; Credits</a></li>
+						}
+					</ul>
+					</div>
+					<!-- /.navbar-collapse -->
+				</div>
+				<!-- /.container-fluid -->
+			</nav>
+			@RenderBody()
+		</div>
+	</div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

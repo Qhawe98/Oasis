@@ -1,0 +1,35 @@
+﻿@model GameRentalAndTradeInSystem.Models.Points.PointPackage
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>PointPackage</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.NoOfPoints)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NoOfPoints)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.price)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.price)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.packageID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

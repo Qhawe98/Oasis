@@ -88,8 +88,12 @@ namespace GameRentalAndTradeInSystem.Controllers.Payment
         }
 
 
-        public ActionResult PaymentSuccess(string id)
+        public ActionResult PaymentSuccess(int? id)
         {
+            Session["CustomerID"] = id;
+            var user = User.Identity.GetUserName();
+            var customer = db.Customers.Where(d => d.Email == user).FirstOrDefault();
+            TempData["FirstName"] = customer.FirstName;
             return View();
         }
 

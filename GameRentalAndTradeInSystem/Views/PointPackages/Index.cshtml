@@ -1,0 +1,87 @@
+﻿@model IEnumerable<GameRentalAndTradeInSystem.Models.Points.PointPackage>
+
+@{
+	ViewBag.Title = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+	.package {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.point-card {
+		width: 150px;
+		height: 200px;
+		background-color: white;
+		text-align: center;
+		margin: 5% auto auto auto;
+		border-radius: 20%;
+		box-shadow: black 5px 5px;
+	}
+
+	.btn-success {
+		margin-top: 20px;
+	}
+
+	.h2 {
+		
+	}
+
+</style>
+
+@if (!User.IsInRole("Customer"))
+{
+	<h2>Points Package</h2>
+
+	<p>
+		@Html.ActionLink("Create New", "Create")
+	</p>
+	<table class="table">
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.NoOfPoints)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.price)
+			</th>
+			<th></th>
+		</tr>
+
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					<i class="fa fa-coins"></i>  @Html.DisplayFor(modelItem => item.NoOfPoints)
+				</td>
+				<td>
+					R @Html.DisplayFor(modelItem => item.price)
+				</td>
+				<td>
+					@Html.ActionLink("Edit", "Edit", new { id = item.packageID }) |
+					@Html.ActionLink("Details", "Details", new { id = item.packageID }) |
+					@Html.ActionLink("Delete", "Delete", new { id = item.packageID })
+				</td>
+			</tr>
+		}
+
+	</table>
+}
+
+else
+{
+	<h2 style="text-align: center;">Points Package</h2>
+	<hr />
+	<div class="package">
+		@foreach (var item in Model)
+		{
+			<div class="point-card">
+				<div><h2><i class="fa fa-coins"></i>@Html.DisplayFor(modelItem => item.NoOfPoints)</h2></div>
+				<div style="margin-top: 20px;"><h4>R @Html.DisplayFor(modelItem => item.price).00</h4></div>
+				<a class="btn btn-success" href="@Url.Action("Create","BuyPoints", new { id=item.packageID})">Purchase Points</a>
+			</div>
+		}
+	</div>
+}

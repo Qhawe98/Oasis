@@ -8,6 +8,7 @@ using System.Web;
 using System.Web.Mvc;
 using GameRentalAndTradeInSystem.Models;
 using GameRentalAndTradeInSystem.Models.Points;
+using GameRentalAndTradeInSystem.Models.Users;
 using Microsoft.AspNet.Identity;
 
 namespace GameRentalAndTradeInSystem.Controllers.Points
@@ -38,8 +39,20 @@ namespace GameRentalAndTradeInSystem.Controllers.Points
         }
 
         // GET: BuyPoints/Create
-        public ActionResult Create()
+        public ActionResult Create(int? id)
         {
+            Session["packageID"] = id;
+            var points = db.PointPackages.Find(id);
+            TempData["NoOfPoints"] = points.NoOfPoints;
+            TempData["price"] = points.price;
+
+            var user = User.Identity.GetUserName();
+            Customer customer = db.Customers.Where(d => d.Email == user).FirstOrDefault();
+
+            TempData["FirstName"] = customer.FirstName;
+            TempData["LastName"] = customer.LastName;
+            TempData["Email"] = customer.Email;
+
             return View();
         }
 
@@ -48,18 +61,28 @@ namespace GameRentalAndTradeInSystem.Controllers.Points
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create([Bind(Include = "buyID,FirstNmae,Email,PointNum,PointPrice")] BuyPoint buyPoint)
+        public ActionResult Create([Bind(Include = "buyID,FirstName,LastName,Email,PointNum,PointPrice")] BuyPoint buyPoint)
         {
             var user = User.Identity.GetUserName();
             var customer = db.BuyPoints.Where(d => d.Email == user).FirstOrDefault();
 
+            var pack = Session["packageID"];
+            var package = db.PointPackages.Find(pack);
+
+            Customer guest = db.Customers.Where(d => d.Email == user).FirstOrDefault();
+
+
             if (ModelState.IsValid)
             {
-                customer.PointPrice += buyPoint.CalcCreditPrice();
-                customer.PointNum += buyPoint.PointNum;
+                customer.FirstName = guest.FirstName;
+                customer.LastName = guest.LastName;
+
+                customer.PointPrice = package.price;
+                customer.PointNum = package.NoOfPoints;
+
                 db.Entry(customer).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Details", new { id = buyPoint.buyID });
+                return RedirectToAction("Details", new { id = customer.buyID });
             }
 
             return View(buyPoint);

@@ -1,6 +1,7 @@
 ﻿@model GameRentalAndTradeInSystem.Models.Payment.CardPayment
 @{
 	ViewBag.Title = "Payment Successful";
+	TempData.Keep("FirstName");
 }
 
 <br />
@@ -11,7 +12,7 @@
 	<h2 style="color:green">Payment successful</h2>
 	<br />
 	<br />
-	<p style="font-size:larger"><b style="font-size:x-large">Dear @Html.DisplayFor(Model=>Model.UserName)</b>, Thank you for purchasing point, we can`t wait to do business with you</p>
+	<p style="font-size:larger"><b style="font-size:x-large">Dear @TempData["FirstName"]</b>, Thank you for purchasing point, we can`t wait to do business with you</p>
 	<br />
 	<br />
 	<a class="btn btn-success" href="@Url.Action("LoyaltyPoints","Account")">View my points</a>

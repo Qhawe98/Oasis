@@ -195,10 +195,9 @@ namespace GameRentalAndTradeInSystem.Controllers
                     BuyPoint buy = new BuyPoint();
                     buy.buyID = new Random().Next(1, 9999);
                     buy.Email = customer.Email; ;
-                    buy.FirstNmae = customer.FirstName;
+                    buy.FirstName = customer.FirstName;
                     buy.PointNum = 0;
                     buy.PointPrice = 0.00;
-
                     Db.BuyPoints.Add(buy);
                     Db.SaveChanges();
 

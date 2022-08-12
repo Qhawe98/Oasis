@@ -27,6 +27,7 @@ namespace GameRentalAndTradeInSystem.Models.Users
         [EmailAddress]
         [Display(Name = "Email")]
         public string Email { get; set; }
+        public string Emails { get; set; }
 
         [Display(Name = "Gender")]
         public string Gender { get; set; }

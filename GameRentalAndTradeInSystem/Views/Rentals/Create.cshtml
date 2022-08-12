@@ -1,0 +1,118 @@
+﻿@model GameRentalAndTradeInSystem.Models.Rent.Rental
+
+@{
+	ViewBag.Title = "Create";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	TempData.Keep("GameName");
+	TempData.Keep("CatName");
+	TempData.Keep("Gamepoints");
+	TempData.Keep("FirstName");
+	TempData.Keep("LastName");
+	TempData.Keep("Email");
+	TempData.Keep("ContactNo");
+}
+
+<style>
+	h4{
+		margin-left:15%
+	}
+
+	.form-control{
+		width:70%;
+		margin:auto;
+	}
+</style>
+
+@using (Html.BeginForm(new { @class = "form-horizontal" }))
+{
+	@Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+	<h2 style="text-align:center">Complete you rental here</h2>
+	<hr />
+	@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+	<hr />
+
+
+	<div class="employeeLeft" style="float:left; width:49%">
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.GameName, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<h4>: @TempData["GameName"]</h4>
+				@Html.ValidationMessageFor(model => model.GameName, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.category, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<h4>: @TempData["CatName"]</h4>
+				@Html.ValidationMessageFor(model => model.category, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.GamePoints, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<h4>: @TempData["Gamepoints"]</h4>
+				@Html.ValidationMessageFor(model => model.GamePoints, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.startDate, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				@Html.EditorFor(model => model.startDate, new { htmlAttributes = new { @class = "form-control" } })
+				@Html.ValidationMessageFor(model => model.startDate, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.returnDate, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				@Html.EditorFor(model => model.returnDate, new { htmlAttributes = new { @class = "form-control" } })
+				@Html.ValidationMessageFor(model => model.returnDate, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+	</div>
+
+
+	<div style="float:right; width:49%">
+		<div class="form-group">
+			@Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<h4>: @TempData["FirstName"]</h4>
+				@Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.Surname, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<h4>: @TempData["LastName"]</h4>
+				@Html.ValidationMessageFor(model => model.Surname, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.EmailAddress, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<h4>: @TempData["Email"]</h4>
+				@Html.ValidationMessageFor(model => model.EmailAddress, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.ContactNo, htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<h4>: @TempData["ContactNo"]</h4>
+				@Html.ValidationMessageFor(model => model.ContactNo, "", new { @class = "text-danger" })
+			</div>
+		</div>
+		<input type="submit" style="width:100%; margin-top:3%" value="Create" class="btn btn-default" />
+	</div>
+</div>
+}
+

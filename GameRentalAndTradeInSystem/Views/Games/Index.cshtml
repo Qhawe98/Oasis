@@ -98,7 +98,7 @@ else
 				<div><h2><b>@Html.DisplayFor(modelItem => item.GameName)</b></h2></div>
 				<div><h3>@Html.DisplayFor(modelItem => item.CatName)</h3></div>
 				<div style="margin-top: 20px;"><h4><i class="fa fa-coins"></i> @Html.DisplayFor(modelItem => item.Gamepoints)</h4></div>
-				<a class="btn btn-success" href="@Url.Action("Create","Rents", new { id=item.GameId})">Rent Game</a>
+				<a class="btn btn-success" href="@Url.Action("Create","Rentals", new { id=item.GameId})">Rent Game</a>
 			</div>
 		}
 	</div>

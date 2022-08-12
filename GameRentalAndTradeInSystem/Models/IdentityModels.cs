@@ -56,5 +56,7 @@ namespace GameRentalAndTradeInSystem.Models
 		public System.Data.Entity.DbSet<GameRentalAndTradeInSystem.Models.Rent.Category> Categories { get; set; }
 
 		public System.Data.Entity.DbSet<GameRentalAndTradeInSystem.Models.Rent.Games> Games { get; set; }
+
+		public System.Data.Entity.DbSet<GameRentalAndTradeInSystem.Models.Rent.Rental> Rentals { get; set; }
 	}
 }

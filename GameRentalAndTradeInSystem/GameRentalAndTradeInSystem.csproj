@@ -168,6 +168,8 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\CategoriesController.cs" />
+    <Compile Include="Controllers\GamesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Controllers\Payment\CardPaymentsController.cs" />
@@ -184,6 +186,8 @@
     <Compile Include="Models\Points\BuyPoint.cs" />
     <Compile Include="Models\Points\Credits.cs" />
     <Compile Include="Models\Points\PointPackage.cs" />
+    <Compile Include="Models\Rent\Category.cs" />
+    <Compile Include="Models\Rent\Games.cs" />
     <Compile Include="Models\Users\Assistant.cs" />
     <Compile Include="Models\Users\Customer.cs" />
     <Compile Include="Models\Users\Driver.cs" />
@@ -2374,6 +2378,16 @@
     <Content Include="Views\PointPackages\Details.cshtml" />
     <Content Include="Views\PointPackages\Edit.cshtml" />
     <Content Include="Views\PointPackages\Index.cshtml" />
+    <Content Include="Views\Categories\Create.cshtml" />
+    <Content Include="Views\Categories\Delete.cshtml" />
+    <Content Include="Views\Categories\Details.cshtml" />
+    <Content Include="Views\Categories\Edit.cshtml" />
+    <Content Include="Views\Categories\Index.cshtml" />
+    <Content Include="Views\Games\Create.cshtml" />
+    <Content Include="Views\Games\Delete.cshtml" />
+    <Content Include="Views\Games\Details.cshtml" />
+    <Content Include="Views\Games\Edit.cshtml" />
+    <Content Include="Views\Games\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -52,5 +52,9 @@ namespace GameRentalAndTradeInSystem.Models
         public System.Data.Entity.DbSet<GameRentalAndTradeInSystem.Models.Points.BuyPoint> BuyPoints { get; set; }
 
 		public System.Data.Entity.DbSet<GameRentalAndTradeInSystem.Models.Points.PointPackage> PointPackages { get; set; }
+
+		public System.Data.Entity.DbSet<GameRentalAndTradeInSystem.Models.Rent.Category> Categories { get; set; }
+
+		public System.Data.Entity.DbSet<GameRentalAndTradeInSystem.Models.Rent.Games> Games { get; set; }
 	}
 }

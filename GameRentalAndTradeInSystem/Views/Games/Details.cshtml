@@ -1,0 +1,59 @@
+﻿@model GameRentalAndTradeInSystem.Models.Rent.Games
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Games</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Category.CatNamne)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Category.CatNamne)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GameName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GameName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Desc)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Desc)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Gamepoints)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Gamepoints)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GameImage)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GameImage)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.GameId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

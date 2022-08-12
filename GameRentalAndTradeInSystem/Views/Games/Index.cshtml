@@ -1,0 +1,105 @@
+﻿@model IEnumerable<GameRentalAndTradeInSystem.Models.Rent.Games>
+
+@{
+	ViewBag.Title = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+	.package {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.point-card {
+		width: 200px;
+		height: 370px;
+		background-color: white;
+		text-align: center;
+		margin: 5% auto auto auto;
+		box-shadow: black 5px 5px;
+	}
+
+	.btn-success {
+		margin-top: 20px;
+	}
+
+	.h2 {
+	}
+</style>
+
+
+@if (!User.IsInRole("Customer"))
+{
+	<h2>Index</h2>
+
+	<p>
+		@Html.ActionLink("Create New", "Create")
+	</p>
+	<table class="table">
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.CatName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.GameName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Desc)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Gamepoints)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.GameImage)
+			</th>
+			<th></th>
+		</tr>
+
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.CatName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.GameName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Desc)
+				</td>
+				<td>
+					<i class="fa fa-coins"></i> @Html.DisplayFor(modelItem => item.Gamepoints)
+				</td>
+				<td>
+					<img src="data:image/png;base64,@Convert.ToBase64String(item.GameImage, 0, item.GameImage.Length)" style="width: 70px; height: 70px" alt="image description" />
+				</td>
+				<td>
+					@Html.ActionLink("Edit", "Edit", new { id = item.GameId }) |
+					@Html.ActionLink("Details", "Details", new { id = item.GameId }) |
+					@Html.ActionLink("Delete", "Delete", new { id = item.GameId })
+				</td>
+			</tr>
+		}
+
+	</table>
+}
+
+else
+{
+	<h2 style="text-align: center;">Select from our wide range of games</h2>
+	<hr />
+	<div class="package">
+		@foreach (var item in Model)
+		{
+			<div class="point-card">
+				<div><img src="data:image/png;base64,@Convert.ToBase64String(item.GameImage, 0, item.GameImage.Length)" class="rounded-circle" style="width: 100%; height: 150px;"  alt="image description" /></div>
+				<div><h2><b>@Html.DisplayFor(modelItem => item.GameName)</b></h2></div>
+				<div><h3>@Html.DisplayFor(modelItem => item.CatName)</h3></div>
+				<div style="margin-top: 20px;"><h4><i class="fa fa-coins"></i> @Html.DisplayFor(modelItem => item.Gamepoints)</h4></div>
+				<a class="btn btn-success" href="@Url.Action("Create","Rents", new { id=item.GameId})">Rent Game</a>
+			</div>
+		}
+	</div>
+}

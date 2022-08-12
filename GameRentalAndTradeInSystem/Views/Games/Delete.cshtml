@@ -1,0 +1,65 @@
+﻿@model GameRentalAndTradeInSystem.Models.Rent.Games
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Games</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Category.CatNamne)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Category.CatNamne)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GameName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GameName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Desc)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Desc)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Gamepoints)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Gamepoints)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GameImage)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GameImage)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

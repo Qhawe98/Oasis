@@ -10,6 +10,7 @@ namespace GameRentalAndTradeInSystem.Models.Rent
 	{
         [Key]
         public int RentId { get; set; }
+        public int RentalCode { get; set; }
 
         [Display(Name = "Reference No.")]
         public string RefNo { get; set; }

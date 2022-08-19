@@ -1,84 +1,205 @@
 ﻿@model IEnumerable<GameRentalAndTradeInSystem.Models.Rent.Rental>
 
 @{
-    ViewBag.Title = "Index";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+	ViewBag.Title = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<table class="table">
-    <caption style="text-align:center"><h2>Rented games</h2></caption>
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.GameName)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.category)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Name)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Surname)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.EmailAddress)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.ContactNo)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.rentalPoints)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.sDate)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.rDate)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.rentStatus)
-        </th>
-        <th></th>
-    </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.GameName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.category)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Name)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Surname)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.EmailAddress)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.ContactNo)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.rentalPoints)
-        </td>
-       
-        <td>
-            @Html.DisplayFor(modelItem => item.sDate)
-        </td>
-       
-        <td>
-            @Html.DisplayFor(modelItem => item.rDate)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.rentStatus)
-        </td>
-        <td>
-           
-        </td>
-    </tr>
+@if (User.IsInRole("Assistant"))
+{
+	<table class="table">
+		<caption style="text-align:center"><h2>Rented games</h2></caption>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.GameName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.category)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Name)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Surname)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.EmailAddress)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.ContactNo)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.rentalPoints)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.sDate)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.rDate)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.rentStatus)
+			</th>
+			<th></th>
+		</tr>
+
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.GameName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.category)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Name)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Surname)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.EmailAddress)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.ContactNo)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.rentalPoints)
+				</td>
+
+				<td>
+					@Html.DisplayFor(modelItem => item.sDate)
+				</td>
+
+				<td>
+					@Html.DisplayFor(modelItem => item.rDate)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.rentStatus)
+				</td>
+				<td>
+				</td>
+			</tr>
+		}
+
+	</table>
 }
 
-</table>
+<style>
+
+	.main-div {
+		background-color: rgb(163, 153, 153);
+		margin: 5% auto auto auto;
+		width: 70%;
+		height: 500px;
+		padding: 2%;
+		border-radius: 10px 10px;
+	}
+
+	.firstDiv {
+		margin: 5% auto auto auto;
+		width: 100%;
+		height: 150px;
+		display: flex;
+		justify-content: flex-start
+	}
+
+	.firstDivInside {
+		margin: auto
+	}
+
+	td.statusTD {
+		text-align: center;
+	}
+</style>
+
+@if (User.IsInRole("Customer"))
+{
+	foreach (var item in Model)
+	{
+		<div class="main-div">
+			<h4 style="text-align:center">@Html.DisplayFor(modelItem => item.rentStatus)</h4>
+
+			<div class="firstDiv">
+				<div class="firstDivInside">
+					<img src="data:image/png;base64,@Convert.ToBase64String(item.Picture, 0, item.Picture.Length)" class="rounded-circle" style="width: 100%; height: 100px;" alt="image description" />
+				</div>
+				<div class="firstDivInside">
+					<span id="heading">Date :</span><br>
+					<span id="details">@DateTime.Now.Date.ToLongDateString()</span>
+				</div>
+				<div class="firstDivInside">
+					<span id="heading">Rental Code :</span><br>
+					<span id="details">@Html.DisplayFor(modelItem => item.RentalCode)</span>
+				</div>
+			</div>
+
+			<div class="firstDiv">
+				<table>
+					<tr>
+						<td style="padding-left:2%">@Html.DisplayFor(modelItem => item.GameName)</td>
+						<td></td>
+						<td></td>
+						<td class="statusTD"><i class="fa fa-coins"></i> @Html.DisplayFor(modelItem => item.GamePoints) /Day</td>
+					</tr>
+					<tr>
+						<td style="padding-left:2%">No. of days</td>
+						<td></td>
+						<td></td>
+						<td class="statusTD">@Html.DisplayFor(modelItem => item.NumDays) Days</td>
+					</tr>
+					<tr>
+						<td></td>
+						<td></td>
+						<td style="padding-left:10%">Total Rental Points :</td>
+						<td class="statusTD"><i class="fa fa-coins"></i> @Html.DisplayFor(modelItem => item.rentalPoints)</td>
+					</tr>
+					@if (item.rentStatus == "Rental requested")
+					{
+						<tr>
+							<td class="statusTD" style="background:green; border-radius:10px">REQUESTED</td>
+							<td class="statusTD">ACTIVATED</td>
+							<td class="statusTD">PICKED</td>
+							<td class="statusTD">RETURNED</td>
+						</tr>
+					}
+					@if (item.rentStatus == "Rental activated")
+					{
+						<tr>
+							<td class="statusTD" style="background:green; border-radius:10px">REQUESTED</td>
+							<td class="statusTD" style="background:green; border-radius:10px">ACTIVATED</td>
+							<td class="statusTD">PICKED</td>
+							<td class="statusTD">RETURNED</td>
+						</tr>
+					}
+					@if (item.rentStatus == "Rental picked")
+					{
+						<tr>
+							<td class="statusTD" style="background:green; border-radius:10px">REQUESTED</td>
+							<td class="statusTD" style="background:green; border-radius:10px">ACTIVATED</td>
+							<td class="statusTD" style="background:green; border-radius:10px">PICKED</td>
+							<td class="statusTD">RETURNED</td>
+						</tr>
+					}
+					@if (item.rentStatus == "Rental returned")
+					{
+						<tr>
+							<td class="statusTD" style="background:green; border-radius:10px">REQUESTED</td>
+							<td class="statusTD" style="background:green; border-radius:10px">ACTIVATED</td>
+							<td class="statusTD" style="background:green; border-radius:10px">PICKED</td>
+							<td class="statusTD" style="background:green; border-radius:10px">RETURNED</td>
+						</tr>
+					}
+				</table>
+			</div>
+
+			@if (item.rentStatus == "Rental requested")
+			{
+				<a class="btn btn-success" style="float:right; margin:2% 2% 2% 0" href="~/Rentals/Activate/@item.RentId">Activate rental</a>
+			}
+
+		</div>
+	}
+}

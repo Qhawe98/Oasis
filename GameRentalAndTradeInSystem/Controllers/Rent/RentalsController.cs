@@ -106,17 +106,9 @@ namespace GameRentalAndTradeInSystem.Controllers.Rent
                 }
                 else
 				{
-                    //string Gnam = games.GameName;
-                    //string letter = Gnam.Substring(0, 3);
 
-                    //string nam = customer.FirstName;
-                    //string Cletter = nam.Substring(0, 1);
-
-                    //string GSnam = customer.LastName ;
-                    //string CSletter = GSnam.Substring(0, 1);
-
-                    //rental.RefNo = letter + DateTime.Now.Year + Cletter + CSletter + new Random().Next(1,9999);
                     rental.RefNo = "Not yet provided";
+                    rental.RentalCode = new Random().Next(1, 999999999);
                     rental.NumDays = rental.calcDays();
                     rental.rentalPoints = rental.calcTotal();
                     rental.sDate = rental.startDate.ToLongDateString();
@@ -196,5 +188,72 @@ namespace GameRentalAndTradeInSystem.Controllers.Rent
             }
             base.Dispose(disposing);
         }
+
+        // GET: Rentals/Delete/5
+        public ActionResult Activate(int? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            Rental rental = db.Rentals.Find(id);
+
+            TempData["GameName"] = rental.GameName;
+            TempData["GamePoints"] = rental.GamePoints;
+            TempData["NumDays"] = rental.NumDays;
+            TempData["rentalPoints"] = rental.rentalPoints;
+            TempData["Name"] = rental.Name;
+            TempData["EmailAddress"] = rental.EmailAddress;
+            TempData["ContactNo"] = rental.ContactNo;
+            TempData["sDate"] = rental.sDate;
+            TempData["rDate"] = rental.rDate;
+            TempData["Surname"] = rental.Surname;
+
+            if (rental == null)
+            {
+                return HttpNotFound();
+            }
+            return View(rental);
+        }
+
+        [HttpPost]
+        public ActionResult Activate(string PointId , int? id, Rental rentals)
+		{
+            var user = User.Identity.GetUserName();
+            var customer = db.Customers.Where(b => b.Email == user).FirstOrDefault();
+            var points = db.Credits.Where(m => m.Email == user).FirstOrDefault();
+            var rental = db.Rentals.Where(m => m.RentId == id).FirstOrDefault();
+			if (PointId != points.credID)
+			{
+                ModelState.AddModelError(string.Empty, "Invalid reference number!");
+                return View(rentals);
+			}
+            else if (points.PointsCount < rental.rentalPoints)
+            {
+                ModelState.AddModelError(string.Empty, "Insufficient number of points on your table, please purchase more points!");
+                return View(rentals);
+            }
+            else
+			{
+                points.PointsCount -= rental.rentalPoints;
+                points.rentalCount += 1;
+                rental.rentStatus = "Rental activated";
+
+				string Gnam = rental.GameName;
+				string letter = Gnam.Substring(0, 3);
+
+				string nam = customer.FirstName;
+				string Cletter = nam.Substring(0, 1);
+
+				string GSnam = customer.LastName;
+				string CSletter = GSnam.Substring(0, 1);
+
+				rental.RefNo = letter + DateTime.Now.Year + Cletter + CSletter + new Random().Next(1, 9999);
+                db.Entry(rental).State = EntityState.Modified;
+                db.Entry(points).State = EntityState.Modified;
+                db.SaveChanges();
+				return RedirectToAction("Index", "Rentals");
+			}
+		}
     }
 }

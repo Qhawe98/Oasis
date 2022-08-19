@@ -106,16 +106,17 @@ namespace GameRentalAndTradeInSystem.Controllers.Rent
                 }
                 else
 				{
-                    string Gnam = games.GameName;
-                    string letter = Gnam.Substring(0, 3);
+                    //string Gnam = games.GameName;
+                    //string letter = Gnam.Substring(0, 3);
 
-                    string nam = customer.FirstName;
-                    string Cletter = nam.Substring(0, 1);
+                    //string nam = customer.FirstName;
+                    //string Cletter = nam.Substring(0, 1);
 
-                    string GSnam = customer.LastName ;
-                    string CSletter = GSnam.Substring(0, 1);
+                    //string GSnam = customer.LastName ;
+                    //string CSletter = GSnam.Substring(0, 1);
 
-                    rental.RefNo = letter + DateTime.Now.Year + Cletter + CSletter + new Random().Next(1,9999);
+                    //rental.RefNo = letter + DateTime.Now.Year + Cletter + CSletter + new Random().Next(1,9999);
+                    rental.RefNo = "Not yet provided";
                     rental.NumDays = rental.calcDays();
                     rental.rentalPoints = rental.calcTotal();
                     rental.sDate = rental.startDate.ToLongDateString();

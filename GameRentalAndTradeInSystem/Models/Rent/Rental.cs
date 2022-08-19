@@ -66,7 +66,7 @@ namespace GameRentalAndTradeInSystem.Models.Rent
 
         public int calcTotal()
         {
-            return rentalPoints * calcDays();
+            return GamePoints * calcDays();
         }
     }
 }

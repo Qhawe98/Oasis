@@ -5,16 +5,9 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Index</h2>
-
-<p>
-    @Html.ActionLink("Create New", "Create")
-</p>
 <table class="table">
+    <caption style="text-align:center"><h2>Rented games</h2></caption>
     <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.GameId)
-        </th>
         <th>
             @Html.DisplayNameFor(model => model.GameName)
         </th>
@@ -37,13 +30,7 @@
             @Html.DisplayNameFor(model => model.rentalPoints)
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.startDate)
-        </th>
-        <th>
             @Html.DisplayNameFor(model => model.sDate)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.returnDate)
         </th>
         <th>
             @Html.DisplayNameFor(model => model.rDate)
@@ -56,9 +43,6 @@
 
 @foreach (var item in Model) {
     <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.GameId)
-        </td>
         <td>
             @Html.DisplayFor(modelItem => item.GameName)
         </td>
@@ -80,15 +64,11 @@
         <td>
             @Html.DisplayFor(modelItem => item.rentalPoints)
         </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.startDate)
-        </td>
+       
         <td>
             @Html.DisplayFor(modelItem => item.sDate)
         </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.returnDate)
-        </td>
+       
         <td>
             @Html.DisplayFor(modelItem => item.rDate)
         </td>
@@ -96,9 +76,7 @@
             @Html.DisplayFor(modelItem => item.rentStatus)
         </td>
         <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.RentId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.RentId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.RentId })
+           
         </td>
     </tr>
 }
